@@ -1,0 +1,18 @@
+{
+  "id": "hello-flickdash",
+  "name": "Hello Flickdash",
+  "version": "0.1.0",
+  "description": "Minimal trusted example extension for Flickdash Store.",
+  "author": "Flickdash",
+  "platforms": ["macos", "windows"],
+  "categories": ["Utilities"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "hello",
+      "title": "Say Hello",
+      "mode": "no-view",
+      "entry": "dist/hello.js"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate extensions
+        run: node scripts/validate-extensions.mjs
+      - name: Run self-tests
+        run: node --test scripts/extensions.test.mjs
+      - name: Build registry
+        run: node scripts/build-registry.mjs
+      - name: Upload registry artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flickdash-registry
+          path: dist/
